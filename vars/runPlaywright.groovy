@@ -1,11 +1,16 @@
-def call() {
-    echo 'Starting Playwright execution'
 
-    sh 'npm install'
+def call(String testSuite, String environment) {
 
-    sh 'npx playwright install --with-deps'
+    echo 'Checking Jenkins Agent details'
+    bat 'hostname'
+    bat 'whoami'
+    bat 'java -version'
 
-    sh 'npx playwright test'
+    echo 'Installing dependencies'
+    bat 'call npm ci'
 
-    echo 'Playwright execution completed'
+    echo "Selected Suite: ${testSuite}"
+    echo "Selected Environment: ${environment}"
+
+    bat "call npm run ${testSuite}"
 }
